@@ -80,8 +80,16 @@ aside{position:sticky;top:12px}.prov small{color:var(--mute)}.rate{display:inlin
 .rev{border-radius:10px;border:1px solid var(--line);padding:12px;font-size:.9rem;margin-top:8px}
 .tot{font-family:var(--h);font-weight:800;font-size:1.7rem;color:var(--or)}.det{display:grid;gap:6px;font-size:.9rem;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
 .det div{display:flex;justify-content:space-between;gap:10px}.mbar{display:none}
-dialog{border:0;border-radius:14px;padding:26px;max-width:min(560px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog h3{font-family:var(--h);font-size:1.3rem;margin-bottom:12px}dialog ul{padding-left:20px;display:grid;gap:8px}
+dialog{margin:auto;border:0;border-radius:22px;padding:0;width:min(520px,92vw);max-height:86dvh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:auto}
+dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}dialog::backdrop{background:rgba(5,25,50,.55);backdrop-filter:blur(3px)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.dh{display:flex;gap:14px;align-items:center;padding:22px 22px 14px}.dh h3{font-family:var(--h);font-size:1.25rem;line-height:1.15}.dh small{color:var(--mute)}
+.dic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;flex:none}
+.dx{margin-left:auto;background:var(--soft);border:0;width:36px;height:36px;border-radius:50%;cursor:pointer;flex:none}
+.db{padding:4px 22px 18px;display:grid;gap:10px}.dl{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:.95rem}
+.dl i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tv);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.8rem}
+.dbar{padding:0 22px 22px}.dbar .btn{width:100%;border-radius:12px;background:var(--tv);color:#fff}.dbar .btn.or{background:var(--or)}
+.revs{max-height:340px;overflow:auto;display:grid;gap:8px;margin-top:8px}
 /* admin */
 .adm{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
 .adm .list{display:grid;gap:8px}.adm .list button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center}
@@ -135,9 +143,9 @@ import {getFirestore,collection,doc,onSnapshot,setDoc,getDoc,getDocs,query,order
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 var DEFZ={zD:"Dalam kota Medan, Hamparan Perak",z1:"Area 0 + Tanjung Morawa, Deli Tua, Binjai, Tanjung Langkat, Perbaungan, Sei Rampah, Tebing Tinggi",z2:"Area 0 + Area 1 + Pematangsiantar, Prapatdanji, Pangkalan Susu, Bukit Tua",
 inc:"Penggunaan di Area 0\nPenggunaan selama 12 jam (maks. 23:59 jika rental dimulai setelah jam 12:00)\nGratis antar dan jemput di Area 0",exc:"Tidak termasuk biaya parkir & tol",
-review:"Pengemudi sangat sopan dan sikapnya bagus sekali. Patut diapresiasi, terima kasih banyak.",rating:"9,6",refundPct:100,tvId:"",tvName:"",tvSup:"286",fee1:282000,fee2:450000,active:true,vendor:"Hita Rent Car Medan",img:"",map:""};
+review:"",reviews:"",revCount:"",rating:"",refundPct:100,tvId:"",tvName:"",tvSup:"286",fee1:282000,fee2:450000,active:true,vendor:"Hita Rent Car Medan",img:"",map:""};
 var DEF=[
-{id:"veloz",order:0,name:"Veloz Hybrid",sub:"Toyota All New Veloz Hybrid 2026",c:"#0f766e",type:"mpv",seat:7,bag:2,year:"2026",price:550000,desc:"MPV hybrid baru, irit dan nyaman untuk keluarga.",tvId:"58767",tvName:"Toyota All New Veloz Hybrid 2026",tvSup:"286"},
+{id:"veloz",order:0,name:"Veloz Hybrid",sub:"Toyota All New Veloz Hybrid 2026",c:"#0f766e",type:"mpv",seat:7,bag:2,year:"2026",price:550000,desc:"MPV hybrid baru, irit dan nyaman untuk keluarga.",tvId:"58767",tvName:"Toyota All New Veloz Hybrid 2026",tvSup:"286",img:"img/veloz.webp"},
 {id:"avanza",order:1,name:"Avanza",sub:"Toyota Avanza",c:"#7d9132",type:"mpv",seat:6,bag:2,year:"2020 atau lebih baru",price:450000,desc:"Pas untuk keluarga kecil dan perjalanan dalam kota."},
 {id:"innova",order:2,name:"Innova",sub:"Toyota Innova Reborn",c:"#e0701c",type:"mpv",seat:6,bag:3,year:"2020 atau lebih baru",price:650000,desc:"Nyaman untuk perjalanan jauh."},
 {id:"alphard",order:3,name:"Alphard",sub:"Toyota Alphard",c:"#c2485b",type:"mpv",seat:6,bag:3,year:"2020 atau lebih baru",price:2500000,desc:"Kelas premium untuk tamu penting."},
@@ -155,7 +163,7 @@ function build(){var m={};DEF.forEach(function(d){m[d.id]=d});for(var k in over)
 function svg(t){var b=t==="van"?'<path class="body" d="M22 112V62Q22 46 40 44L282 40Q304 40 318 60L352 84Q382 90 384 108V122Q384 130 374 130H30Q22 130 22 120Z"/><path class="win" d="M40 54H96V84H40ZM106 54H166V84H106ZM176 52H236V84H176ZM246 50H286Q298 50 306 62L322 84H246Z"/>'
  :'<path class="body" d="M20 114L28 94Q38 82 70 78L108 50Q120 40 142 40H268Q290 40 302 52L334 78Q370 84 378 100L384 118Q386 130 372 130H28Q16 130 20 114Z"/><path class="win" d="M116 56Q124 48 142 48H192V76H96ZM202 48H266Q282 48 292 58L316 76H202Z"/>';
  return '<svg class="car" viewBox="0 0 400 160" aria-hidden="true">'+b+'<circle class="tire" cx="92" cy="130" r="25"/><circle class="rim" cx="92" cy="130" r="11"/><circle class="tire" cx="308" cy="130" r="25"/><circle class="rim" cx="308" cy="130" r="11"/></svg>'}
-function pic(c,cls){return c.img&&/^(data:image\/|https:\/\/)/.test(c.img)?'<img class="car photo '+(cls||"")+'" src="'+esc(c.img)+'" alt="'+esc(c.sub)+'">':svg(c.type)}
+function pic(c,cls){return c.img&&/^(data:image\/|https:\/\/|img\/)/.test(c.img)?'<img class="car photo '+(cls||"")+'" src="'+esc(c.img)+'" alt="'+esc(c.sub)+'">':svg(c.type)}
 /* ---- home ---- */
 var act=0,mob=matchMedia("(max-width:720px)");try{mob.addEventListener("change",function(){if(!$("v-home").hidden)home()})}catch(e){}
 function home(){var s=$("stage");s.innerHTML="";if(act>=cars.length)act=0;
@@ -171,12 +179,26 @@ function tvUrl(c,sd,ed,tm){function d(x){var p=x.split("-");return p[2]+"-"+p[1]
  var t=(tm||"06:00").split(":"),st=(+t[0])+"-"+(+t[1]);
  return "https://www.traveloka.com/en-id/car-rental/detail?sd="+d(sd)+"&st="+st+"&ed="+d(ed)+"&et=23-59&driverType=WITH_DRIVER&city=Medan&fromLocation=TVLK.106161.PPR_ROUTE.CITY.City.Medan.%27%27.&productId="+encodeURIComponent(c.tvId)+"&supplierId="+encodeURIComponent(c.tvSup||"286")+"&productName="+encodeURIComponent(c.tvName||c.sub)+"&fromRouteId=3&toRouteId=3&searchId="+(crypto.randomUUID?crypto.randomUUID():String(Date.now()))}
 function openTv(c,sd,ed,tm){var u=tvUrl(c,sd,ed,tm);if(!window.open(u,"_blank","noopener"))location.href=u}
+function dlgShow(icon,bg,title,sub,items){var d=$("dlg");
+ d.innerHTML='<div class="dh"><div class="dic" style="background:'+bg+'">'+icon+'</div><div><h3>'+title+'</h3><small>'+sub+'</small></div><button class="dx" aria-label="Tutup">✕</button></div><div class="db">'+items.map(function(t,n){return '<div class="dl"><i>'+(n+1)+'</i><span>'+t+'</span></div>'}).join("")+'</div><div class="dbar"><button class="btn">Mengerti</button></div>';
+ d.querySelector(".dx").onclick=d.querySelector(".dbar .btn").onclick=function(){d.close()};d.showModal()}
+$("dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
 function order(c){var dl=$("dlg"),today=iso(new Date()),d1=sel.date<today?today:sel.date;
- dl.innerHTML='<h3>Pesan '+esc(c.sub)+'</h3><label class="f" for="o1">Tanggal mulai</label><input class="in" type="date" id="o1" min="'+today+'" value="'+d1+'"><label class="f" for="o2">Tanggal selesai</label><input class="in" type="date" id="o2" min="'+today+'" value="'+d1+'"><label class="f" for="o3">Jam mulai</label><input class="in" type="time" id="o3" value="'+sel.time+'"><p class="st" id="oe" style="margin-top:10px"></p><div class="acts"><button class="btn or" id="og">'+(c.tvId?"Lanjut ke Traveloka":"Pesan via WhatsApp")+'</button><button class="btn ghost" id="ox">Batal</button></div>';
- dl.showModal();$("ox").onclick=function(){dl.close()};$("o1").onchange=function(){if($("o2").value<this.value)$("o2").value=this.value};
+ dl.innerHTML='<div class="dh"><div class="dic" style="background:#fff1e8">🚗</div><div><h3>Pesan '+esc(c.sub)+'</h3><small>Pilih tanggal dan jam sewa</small></div><button class="dx" aria-label="Tutup">✕</button></div><div class="db"><div><label class="f" for="o1">Tanggal mulai</label><input class="in" type="date" id="o1" min="'+today+'" value="'+d1+'"></div><div><label class="f" for="o2">Tanggal selesai</label><input class="in" type="date" id="o2" min="'+today+'" value="'+d1+'"></div><div><label class="f" for="o3">Jam mulai</label><input class="in" type="time" id="o3" value="'+sel.time+'"></div><p class="st" id="oe"></p></div><div class="dbar"><button class="btn or" id="og">'+(c.tvId?"Lanjut ke Traveloka":"Pesan via WhatsApp")+'</button></div>';
+ dl.showModal();dl.querySelector(".dx").onclick=function(){dl.close()};$("o1").onchange=function(){if($("o2").value<this.value)$("o2").value=this.value};
  $("og").onclick=function(){var a=$("o1").value,b=$("o2").value,t=$("o3").value||"06:00";if(!a||!b||b<a){$("oe").textContent="Periksa tanggal mulai dan selesai.";return}
   sel.date=a;sel.time=t;dl.close();
   if(c.tvId)openTv(c,a,b,t);else window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Hita Rent Car Medan, saya mau pesan "+c.sub+" tanggal "+a+" sampai "+b+" jam "+t+"."),"_blank","noopener")}}
+function revHtml(c){var L=String(c.reviews||"").split("\n").map(function(x){return x.trim()}).filter(Boolean).slice(0,8);
+ if(!L.length)return '<p style="color:var(--mute);font-size:.9rem;margin-top:8px">Belum ada ulasan.</p>';
+ return '<div class="revs">'+L.map(function(l){var p=l.split("|"),n="",r="",t=l;if(p.length>=3){n=p[0].trim();r=p[1].trim();t=p.slice(2).join("|").trim()}
+  return '<div class="rev">'+(n||r?'<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px"><b>'+esc(n)+'</b>'+(r?'<span class="chip">'+esc(r)+'/10</span>':'')+'</div>':'')+esc(t)+'</div>'}).join("")+'</div>'}
+function fromUrl(k){var u=$("u_"+k).value.trim();if(!/^https:\/\//i.test(u)){alert_("Link harus diawali https://");return}
+ alert_("Mengambil gambar…");function put(v,msg){$("f_"+k).value=v;var p=$("p_"+k);p.src=v;p.hidden=false;alert_(msg)}
+ var im=new Image();im.crossOrigin="anonymous";
+ im.onload=function(){try{var m=k==="map"?1200:900,sc=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*sc;cv.height=im.height*sc;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);var d=cv.toDataURL("image/webp",.85);
+  if(d.length>900000){put(u,"Gambar besar, link dipakai langsung. Klik Simpan.");return}put(d,"Gambar disalin dan disimpan sendiri. Klik Simpan.")}catch(e){put(u,"Link dipakai langsung. Klik Simpan.")}};
+ im.onerror=function(){var t=new Image();t.onload=function(){put(u,"Situs asal tidak mengizinkan penyalinan, jadi link dipakai langsung (bisa hilang jika situs asal mengubahnya). Klik Simpan.")};t.onerror=function(){alert_("Gambar tidak bisa dibuka dari link itu.")};t.src=u};im.src=u}
 /* ---- detail ---- */
 function fee(c,i){var l=LOCS[i];return l.z===1?+c.fee1:l.z===2?+c.fee2:0}
 function total(c){return (+c.price)+fee(c,sel.pk)+fee(c,sel.rt)}
@@ -196,7 +218,7 @@ function det(){var c=cur,root=$("v-detail");
  +'<h2>Kebijakan Refund &amp; Reschedule</h2><div class="pol"><em>Bisa Refund</em><button data-p="refund">INFO</button></div><div class="pol"><em>Bisa Reschedule</em><button data-p="resch">INFO</button></div></div>'
  +'<div class="card"><h2>Lokasi Penjemputan<span style="color:#d92d20">*</span></h2><label class="f" for="pk">Pilih lokasi penjemputan</label><select class="in" id="pk">'+opts(sel.pk)+'</select><div id="pkf"></div><div id="fl"></div></div>'
  +'<div class="card"><h2>Lokasi Pengembalian</h2><label class="f" for="rt">Pilih lokasi pengantaran</label><select class="in" id="rt">'+opts(sel.rt)+'</select><div id="rtf"></div><label class="f" for="nt">Catatan untuk pengemudi</label><input class="in" id="nt" placeholder="Catatan tambahan (opsional)" value="'+esc(sel.note)+'"></div>'
- +'</div><aside><div class="card prov"><small>oleh</small><h2 style="margin:0">'+esc(c.vendor)+'</h2><span class="rate">'+esc(c.rating)+'/10</span><div class="rev">'+esc(c.review)+'</div></div>'
+ +'</div><aside><div class="card prov"><small>oleh</small><h2 style="margin:0">'+esc(c.vendor)+'</h2>'+(c.rating?'<span class="rate">'+esc(c.rating)+'/10</span>':'')+(c.revCount?' <small style="color:var(--mute)">· '+esc(c.revCount)+'</small>':'')+revHtml(c)+'</div>'
  +'<div class="card pc"><h2>Rincian Harga</h2><small style="color:var(--mute)">Harga Total</small><div class="tot" id="t1"></div><div class="det" id="dd"></div><button class="btn or" style="width:100%;margin-top:14px" data-go>Lanjutkan</button></div></aside></div></div>'
  +'<div class="mbar"><div><small style="color:var(--mute)">Harga Total</small><div class="tot" id="t2" style="font-size:1.3rem"></div></div><button class="btn or" data-go>Lanjutkan</button></div>';
  function upd(){$("sd").textContent="Medan · "+dstr()+", 06.00 - "+dstr()+", 23.59";
@@ -210,14 +232,13 @@ function det(){var c=cur,root=$("v-detail");
  $("pk").onchange=function(){sel.pk=+this.value;upd()};$("rt").onchange=function(){sel.rt=+this.value;upd()};$("nt").oninput=function(){sel.note=this.value};
  [].forEach.call(root.querySelectorAll("[data-p]"),function(b){b.onclick=function(){policy(b.dataset.p)}});
  [].forEach.call(root.querySelectorAll("[data-go]"),function(b){b.onclick=go})}
-function policy(k){var d=$("dlg"),pct=esc(cur.refundPct);
- d.innerHTML=k==="refund"?'<h3>Kebijakan Refund &amp; Reschedule</h3><ul><li>Pembatalan dan pengembalian dana dapat diminta hingga <b>24</b> jam sebelum waktu penjemputan yang dijadwalkan.</li><li>Untuk membatalkan, buka e-tiket Anda di aplikasi Traveloka dan gulir ke bawah ke bagian <b>Kelola Pemesanan</b>.</li><li>Jumlah pengembalian dana adalah <b>'+pct+'%</b> dari harga sewa dan dikembalikan melalui Saldo Traveloka Anda.</li><li>Setelah dikirim, pembayaran dikembalikan paling lambat dalam 14 hari kerja, tidak termasuk akhir pekan dan hari libur.</li></ul>'
- :'<h3>Kebijakan Refund &amp; Reschedule</h3><ul><li>Perubahan jadwal dapat diminta paling lambat <b>24</b> jam sebelum waktu penjemputan yang dijadwalkan dan diberikan berdasarkan ketersediaan kendaraan.</li><li>Untuk mengubah jadwal, buka e-ticket Anda di aplikasi Traveloka dan gulir ke bawah ke bagian <b>Kelola Pesanan</b>.</li><li>Perubahan jadwal tidak dikenakan biaya. Jika ada kenaikan harga sewa antara jadwal lama dan baru, selisih biaya ditanggung penumpang.</li></ul>';
- d.innerHTML+='<div class="acts"><button class="btn" id="dx">Tutup</button></div>';d.showModal();$("dx").onclick=function(){d.close()}}
+function policy(k){var pct=esc(cur.refundPct);
+ if(k==="refund")dlgShow("💸","#e6f7ef","Kebijakan Refund","Refundable · Bisa Refund",["Pembatalan dan pengembalian dana dapat diminta hingga <b>24 jam</b> sebelum waktu penjemputan yang dijadwalkan.","Buka e-tiket Anda di aplikasi Traveloka, lalu gulir ke bagian <b>Kelola Pesanan</b>.","Dana yang dikembalikan sebesar <b>"+pct+"%</b> dari harga sewa, melalui Saldo Traveloka Anda.","Setelah dikirim, pembayaran dikembalikan paling lambat <b>14 hari kerja</b>, tidak termasuk akhir pekan dan hari libur."]);
+ else dlgShow("📅","#e8f2ff","Kebijakan Reschedule","Reschedule Available · Bisa Reschedule",["Perubahan jadwal dapat diminta paling lambat <b>24 jam</b> sebelum waktu penjemputan, sesuai ketersediaan kendaraan.","Buka e-ticket Anda di aplikasi Traveloka, lalu gulir ke bagian <b>Kelola Pesanan</b>.","Perubahan jadwal <b>tidak dikenakan biaya</b>. Jika harga sewa naik antara jadwal lama dan baru, selisihnya ditanggung penumpang."])}
 function go(){var c=cur;if(c.tvId){openTv(c,sel.date,sel.date,sel.time);return}var m="Halo Hita Rent Car Medan, saya mau pesan "+c.sub+" (dengan sopir).\nTanggal: "+dstr()+"\nJemput: "+LOCS[sel.pk].n+(sel.flight&&LOCS[sel.pk].air?" ("+sel.flight+")":"")+"\nAntar: "+LOCS[sel.rt].n+(sel.note?"\nCatatan: "+sel.note:"")+"\nTotal: "+rp(total(c));
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank","noopener")}
 /* ---- admin ---- */
-var FIELDS=[["name","Nama pendek","t"],["sub","Nama lengkap mobil","t"],["order","Urutan","n"],["c","Warna kolom","c"],["type","Bentuk ilustrasi","s"],["seat","Jumlah kursi","n"],["bag","Jumlah bagasi","n"],["year","Tahun mobil","t"],["price","Harga per hari (Rp)","n"],["fee1","Biaya jemput/antar Area 1 (Rp)","n"],["fee2","Biaya jemput/antar Area 2 (Rp)","n"],["rating","Rating","t"],["refundPct","Persen refund","n"],["vendor","Nama penyedia","t"],["tvId","Traveloka productId (dari link: productId=...)","t"],["tvName","Nama produk di Traveloka (productName)","t"],["tvSup","Traveloka supplierId","t"],["img","Foto mobil","i"],["map","Gambar peta area (opsional)","i"],["desc","Deskripsi","a"],["zD","Dalam kota","a"],["z1","Zone 1","a"],["z2","Zone 2","a"],["inc","Termasuk (satu per baris)","a"],["exc","Tidak termasuk (satu per baris)","a"],["review","Contoh ulasan","a"],["active","Tampilkan di website","k"]];
+var FIELDS=[["name","Nama pendek","t"],["sub","Nama lengkap mobil","t"],["order","Urutan","n"],["c","Warna kolom","c"],["type","Bentuk ilustrasi","s"],["seat","Jumlah kursi","n"],["bag","Jumlah bagasi","n"],["year","Tahun mobil","t"],["price","Harga per hari (Rp)","n"],["fee1","Biaya jemput/antar Area 1 (Rp)","n"],["fee2","Biaya jemput/antar Area 2 (Rp)","n"],["rating","Rating","t"],["refundPct","Persen refund","n"],["vendor","Nama penyedia","t"],["tvId","Traveloka productId (dari link: productId=...)","t"],["tvName","Nama produk di Traveloka (productName)","t"],["tvSup","Traveloka supplierId","t"],["img","Foto mobil","i"],["map","Gambar peta area (opsional)","i"],["desc","Deskripsi","a"],["zD","Dalam kota","a"],["z1","Zone 1","a"],["z2","Zone 2","a"],["inc","Termasuk (satu per baris)","a"],["exc","Tidak termasuk (satu per baris)","a"],["revCount","Jumlah ulasan (mis. 66 ulasan)","t"],["reviews","Ulasan (satu per baris: Nama | Rating | Isi ulasan)","a"],["active","Tampilkan di website","k"]];
 function admin(){var r=$("v-admin");
  if(!isAdmin){if(!auth){r.innerHTML='<div class="card" style="max-width:520px;margin:20px auto"><h2>Firebase belum diatur</h2><p>Isi public/firebase-config.js terlebih dahulu (lihat README).</p><a class="btn" href="#">Kembali</a></div>';return}
   r.innerHTML=uid?'<div class="card" style="max-width:520px;margin:20px auto"><h2>Akun belum menjadi admin</h2><p>Di Firebase Console, buat dokumen di koleksi <b>admins</b> dengan ID berikut:</p><p><code id="uid"></code></p><div class="acts"><button class="btn" id="lo">Keluar</button></div></div>'
@@ -232,12 +253,13 @@ function admin(){var r=$("v-admin");
   var inp=f[2]==="a"?'<textarea class="in" id="'+id+'">'+esc(v)+'</textarea>':f[2]==="n"?'<input class="in" type="number" id="'+id+'" value="'+esc(v)+'">':f[2]==="c"?'<input class="in" type="color" id="'+id+'" value="'+esc(v)+'" style="height:44px;padding:4px">'
    :f[2]==="s"?'<select class="in" id="'+id+'"><option value="mpv"'+(v==="mpv"?" selected":"")+'>MPV / SUV</option><option value="van"'+(v==="van"?" selected":"")+'>Van</option></select>'
    :f[2]==="k"?'<label><input type="checkbox" id="'+id+'"'+(v!==false?" checked":"")+'> Tampil</label>'
-   :f[2]==="i"?'<input type="hidden" id="'+id+'" value="'+esc(v)+'">'+(v?'<img id="p_'+f[0]+'" src="'+esc(v)+'" alt="">':'<img id="p_'+f[0]+'" alt="" hidden>')+'<input type="file" accept="image/*" data-up="'+f[0]+'"><button class="btn ghost" type="button" data-clr="'+f[0]+'" style="margin-top:6px">Hapus gambar</button>'
+   :f[2]==="i"?'<input type="hidden" id="'+id+'" value="'+esc(v)+'">'+(v?'<img id="p_'+f[0]+'" src="'+esc(v)+'" alt="">':'<img id="p_'+f[0]+'" alt="" hidden>')+'<input type="file" accept="image/*" data-up="'+f[0]+'"><div style="display:flex;gap:8px;margin-top:6px"><input class="in" id="u_'+f[0]+'" placeholder="atau tempel link gambar https://…"><button class="btn ghost" type="button" data-url="'+f[0]+'">Ambil</button></div><button class="btn ghost" type="button" data-clr="'+f[0]+'" style="margin-top:6px">Hapus gambar</button>'
    :'<input class="in" id="'+id+'" value="'+esc(v)+'">';
   return '<div class="'+w.trim()+'">'+(f[2]==="k"?'':'<label class="f" for="'+id+'">'+f[1]+'</label>')+inp+'</div>'}).join("")+'</div><div class="acts"><button class="btn bl" id="sv">Simpan</button><button class="btn ghost" id="del">Hapus mobil</button><span class="st" id="st"></span></div>':'<p>Belum ada mobil.</p>')+'</div></div><div class="card" style="max-width:1100px;margin:16px auto"><h2>Chat masuk (via n8n)</h2><div id="chats">Memuat…</div></div>';
  [].forEach.call(r.querySelectorAll("[data-id]"),function(b){b.onclick=function(){selId=b.dataset.id;admin()}});
  [].forEach.call(r.querySelectorAll("[data-up]"),function(i){i.onchange=function(){up(i)}});
  [].forEach.call(r.querySelectorAll("[data-clr]"),function(b){b.onclick=function(){$("f_"+b.dataset.clr).value="";$("p_"+b.dataset.clr).hidden=true}});
+ [].forEach.call(r.querySelectorAll("[data-url]"),function(b){b.onclick=function(){fromUrl(b.dataset.url)}});
  $("add").onclick=function(){var id="mobil"+Date.now().toString(36);save({id:id,order:cars.length+1,name:"Mobil baru",sub:"Nama mobil",c:"#0770cd",type:"mpv",seat:6,bag:2,year:"2020 atau lebih baru",price:500000,desc:""},function(){selId=id})};
  $("sw").onclick=function(){var v=$("wa").value.replace(/\D/g,"");if(!v)return;WA=v;setDoc(doc(db,"settings","main"),{wa:v}).catch(function(){});$("sw").textContent="Tersimpan"};
  $("seed").onclick=function(){DEF.forEach(function(d){setDoc(doc(db,"cars",d.id),full(d))});alert_("Data awal dikirim")};$("lo").onclick=function(){signOut(auth)};loadChats();

@@ -59,3 +59,8 @@ Workflow contoh ini belum diuji di instance n8n Anda. Setelah import, periksa ti
 ## Tombol Pesan -> Traveloka
 Tombol **Pesan** membuka pilihan tanggal, lalu mengarah ke halaman pesanan Traveloka (`/car-rental/detail`) dengan tanggal, jam, `productId`, `supplierId`, dan `productName` mobil tersebut.
 Di Admin isi tiga kolom ini untuk tiap mobil (ambil dari link Traveloka produknya): `productId`, `productName`, `supplierId`. Mobil yang `productId`-nya kosong akan memakai WhatsApp.
+
+## Foto, ulasan, dan popup
+- **Foto unit:** di Admin, tiap mobil bisa diberi foto dengan unggah file atau tempel link gambar (https). Jika situs asal mengizinkan, gambar disalin dan disimpan sendiri; jika tidak, link dipakai langsung. Foto Veloz bawaan ada di `public/img/veloz.webp`.
+- **Ulasan:** diisi manual di Admin, satu baris per ulasan dengan format `Nama | Rating | Isi ulasan`. Isi dengan ulasan asli dari halaman Traveloka Anda.
+- **Popup Refund & Reschedule:** tampil di tengah layar; tutup dengan tombol X, tombol Mengerti, klik di luar kotak, atau Esc.
