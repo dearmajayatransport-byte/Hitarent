@@ -31,7 +31,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .brand{font-family:var(--h);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
 .hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.85rem;text-decoration:none}
-.pill .tvlogo{padding:0;background:none;font-size:1em}
+.pill .tvlogo{padding:3px 10px;font-size:.9em}
 .btn{font-weight:600;font-size:.9rem;border:0;border-radius:999px;padding:10px 18px;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-block}
 .btn.or{background:var(--or);color:#fff;border-radius:10px;padding:13px 22px;font-size:1rem}.btn.bl{background:var(--tv);color:#fff;border-radius:10px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -116,15 +116,18 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}dialog::backdrop{back
 .bb.bot{background:var(--soft);align-self:flex-start}.bb.me{background:var(--tv);color:#fff;align-self:flex-end}
 #cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#cf input{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px}
 @media (max-width:900px){.cw{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
+#cb{background:#25d366}#cp header{background:#128c7e}.bb.me{background:#128c7e}#cf .btn{background:#25d366;color:#fff}
+#cq{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}.qk{border:1px solid #25d366;color:#128c7e;background:transparent;border-radius:999px;padding:7px 12px;font-size:.85rem;cursor:pointer}
+.tvimg{height:1.7em;width:auto;display:block}.tvlogo{padding:6px 18px}
 </style></head><body class="lock">
 <div id="intro" title="Ketuk untuk lewati"><div class="inner">
 <h1 aria-label="Hita Rent Car Medan"><span><i>Hita</i></span><span><i>Rent</i></span><span><i>Car</i></span><span><i>Medan</i></span></h1>
-<div class="support"><span>Support Car Rent</span><span class="tvlogo"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0770cd"/><path d="M8 11h16l-2 3H18v9h-4v-9h-4z" fill="#fff"/><circle cx="24" cy="9" r="2.4" fill="#ff5e1f"/></svg>traveloka</span></div>
+<div class="support"><span>Support Car Rent</span><span class="tvlogo"><img class="tvimg" src="img/traveloka.png" alt="Traveloka"></span></div>
 <div class="bar"><b></b></div></div></div>
 
 <header><a class="brand" href="#">Hita Rent Car Medan</a>
 <div class="hr"><a class="btn ghost" id="admLink" href="#admin" hidden>Admin</a>
-<a class="pill" href="#"><span>Partner resmi</span><span class="tvlogo"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0770cd"/><path d="M8 11h16l-2 3H18v9h-4v-9h-4z" fill="#fff"/></svg>traveloka</span></a></div></header>
+<a class="pill" href="#"><span>Partner resmi</span><span class="tvlogo"><img class="tvimg" src="img/traveloka.png" alt="Traveloka"></span></a></div></header>
 <main>
 <section id="v-home"><div class="lead"><h2>Pilih mobil,<br>berangkat dari Medan.</h2><p>Armada terawat dengan sopir berpengalaman. Pesan lewat WhatsApp atau Traveloka.</p></div>
 <div class="stage" id="stage"></div>
@@ -132,9 +135,9 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}dialog::backdrop{back
 <section id="v-detail" hidden></section>
 <section id="v-admin" hidden></section>
 </main>
-<footer>© 2026 Hita Rent Car Medan · Medan, Sumatera Utara</footer>
+<footer>© 2026 Hita Rent Car Medan · Medan, Sumatera Utara · <a href="#admin">Admin</a></footer>
 <dialog id="dlg"></dialog>
-<div class="cw"><div id="cp" hidden><header><span>Chat Hita Rent Car</span><button id="cx" aria-label="Tutup">×</button></header><div id="cm" aria-live="polite"></div><form id="cf"><input id="ci" maxlength="1000" placeholder="Tulis pesan…" autocomplete="off"><button class="btn bl" style="border-radius:999px">Kirim</button></form></div><button id="cb" aria-label="Buka chat">💬</button></div>
+<div class="cw"><div id="cp" hidden><header><span>Chat WhatsApp Hita Rent Car</span><button id="cx" aria-label="Tutup">×</button></header><div id="cm" aria-live="polite"></div><div id="cq"></div><form id="cf"><input id="ci" maxlength="500" placeholder="Tulis pesan untuk WhatsApp…" autocomplete="off"><button class="btn bl" style="border-radius:999px">Kirim</button></form></div><button id="cb" aria-label="Chat WhatsApp">💬</button></div>
 
 <script type="module">
 import {firebaseConfig} from "./firebase-config.js";
@@ -248,21 +251,21 @@ function admin(){var r=$("v-admin");
  if(!selId||!cars.some(function(c){return c.id===selId}))selId=cars[0]&&cars[0].id;
  var c=cars.filter(function(x){return x.id===selId})[0];
  r.innerHTML='<div class="lead"><h2>Admin: kelola mobil</h2><a class="btn ghost" href="#">Lihat website</a></div><div class="adm"><div><div class="list">'+cars.map(function(k){return '<button data-id="'+esc(k.id)+'" class="'+(k.id===selId?"on":"")+'"><i style="background:'+k.c+'"></i>'+esc(k.name)+(k.active===false?" (sembunyi)":"")+'</button>'}).join("")+'</div><div class="acts"><button class="btn" id="add">+ Tambah mobil</button><button class="btn ghost" id="seed">Isi data awal</button><button class="btn ghost" id="lo">Keluar</button></div>'
- +'<div class="card" style="margin-top:14px"><label class="f" for="wa">Nomor WhatsApp pemesanan</label><input class="in" id="wa" value="'+esc(WA)+'" placeholder="62812..."><div class="acts"><button class="btn" id="sw">Simpan nomor</button></div></div></div>'
+ +'<div class="card" style="margin-top:14px"><h2>WhatsApp &amp; chat</h2><label class="f" for="wa">Nomor WhatsApp (format 62…)</label><input class="in" id="wa" value="'+esc(WA)+'" placeholder="62812..."><label class="f" for="gr">Pesan sambutan chat</label><textarea class="in" id="gr">'+esc(GREET)+'</textarea><label class="f" for="qk">Tombol cepat (satu per baris)</label><textarea class="in" id="qk" style="min-height:90px">'+esc(QUICK.join("\n"))+'</textarea><div class="acts"><button class="btn" id="sw">Simpan</button></div></div></div>'
  +'<div class="card">'+(c?'<div class="form">'+FIELDS.map(function(f){var v=c[f[0]],id="f_"+f[0],w=(f[2]==="a"||f[2]==="i")?" w":"";
   var inp=f[2]==="a"?'<textarea class="in" id="'+id+'">'+esc(v)+'</textarea>':f[2]==="n"?'<input class="in" type="number" id="'+id+'" value="'+esc(v)+'">':f[2]==="c"?'<input class="in" type="color" id="'+id+'" value="'+esc(v)+'" style="height:44px;padding:4px">'
    :f[2]==="s"?'<select class="in" id="'+id+'"><option value="mpv"'+(v==="mpv"?" selected":"")+'>MPV / SUV</option><option value="van"'+(v==="van"?" selected":"")+'>Van</option></select>'
    :f[2]==="k"?'<label><input type="checkbox" id="'+id+'"'+(v!==false?" checked":"")+'> Tampil</label>'
    :f[2]==="i"?'<input type="hidden" id="'+id+'" value="'+esc(v)+'">'+(v?'<img id="p_'+f[0]+'" src="'+esc(v)+'" alt="">':'<img id="p_'+f[0]+'" alt="" hidden>')+'<input type="file" accept="image/*" data-up="'+f[0]+'"><div style="display:flex;gap:8px;margin-top:6px"><input class="in" id="u_'+f[0]+'" placeholder="atau tempel link gambar https://…"><button class="btn ghost" type="button" data-url="'+f[0]+'">Ambil</button></div><button class="btn ghost" type="button" data-clr="'+f[0]+'" style="margin-top:6px">Hapus gambar</button>'
    :'<input class="in" id="'+id+'" value="'+esc(v)+'">';
-  return '<div class="'+w.trim()+'">'+(f[2]==="k"?'':'<label class="f" for="'+id+'">'+f[1]+'</label>')+inp+'</div>'}).join("")+'</div><div class="acts"><button class="btn bl" id="sv">Simpan</button><button class="btn ghost" id="del">Hapus mobil</button><span class="st" id="st"></span></div>':'<p>Belum ada mobil.</p>')+'</div></div><div class="card" style="max-width:1100px;margin:16px auto"><h2>Chat masuk (via n8n)</h2><div id="chats">Memuat…</div></div>';
+  return '<div class="'+w.trim()+'">'+(f[2]==="k"?'':'<label class="f" for="'+id+'">'+f[1]+'</label>')+inp+'</div>'}).join("")+'</div><div class="acts"><button class="btn bl" id="sv">Simpan</button><button class="btn ghost" id="del">Hapus mobil</button><span class="st" id="st"></span></div>':'<p>Belum ada mobil.</p>')+'</div></div>';
  [].forEach.call(r.querySelectorAll("[data-id]"),function(b){b.onclick=function(){selId=b.dataset.id;admin()}});
  [].forEach.call(r.querySelectorAll("[data-up]"),function(i){i.onchange=function(){up(i)}});
  [].forEach.call(r.querySelectorAll("[data-clr]"),function(b){b.onclick=function(){$("f_"+b.dataset.clr).value="";$("p_"+b.dataset.clr).hidden=true}});
  [].forEach.call(r.querySelectorAll("[data-url]"),function(b){b.onclick=function(){fromUrl(b.dataset.url)}});
  $("add").onclick=function(){var id="mobil"+Date.now().toString(36);save({id:id,order:cars.length+1,name:"Mobil baru",sub:"Nama mobil",c:"#0770cd",type:"mpv",seat:6,bag:2,year:"2020 atau lebih baru",price:500000,desc:""},function(){selId=id})};
- $("sw").onclick=function(){var v=$("wa").value.replace(/\D/g,"");if(!v)return;WA=v;setDoc(doc(db,"settings","main"),{wa:v}).catch(function(){});$("sw").textContent="Tersimpan"};
- $("seed").onclick=function(){DEF.forEach(function(d){setDoc(doc(db,"cars",d.id),full(d))});alert_("Data awal dikirim")};$("lo").onclick=function(){signOut(auth)};loadChats();
+ $("sw").onclick=function(){var v=$("wa").value.replace(/\D/g,"");if(!v)return;WA=v;GREET=$("gr").value.trim()||GREET;QUICK=$("qk").value.split("\n").map(function(t){return t.trim()}).filter(Boolean);setDoc(doc(db,"settings","main"),{wa:WA,greet:GREET,quick:QUICK.join("\n")},{merge:true}).catch(function(){});$("sw").textContent="Tersimpan"};
+ $("seed").onclick=function(){DEF.forEach(function(d){setDoc(doc(db,"cars",d.id),full(d))});alert_("Data awal dikirim")};$("lo").onclick=function(){signOut(auth)};
  if(c){$("sv").onclick=function(){var o={id:c.id};FIELDS.forEach(function(f){var e=$("f_"+f[0]);o[f[0]]=f[2]==="k"?e.checked:f[2]==="n"?(+e.value||0):e.value});save(o)};
   $("del").onclick=function(){if(this.dataset.s!=="1"){this.dataset.s="1";this.textContent="Klik lagi untuk hapus";return}save({id:c.id,deleted:true})}}}
 function save(o,after){var st=$("st");
@@ -289,18 +292,17 @@ addEventListener("hashchange",route);build();route();
 if(firebaseConfig&&firebaseConfig.apiKey&&firebaseConfig.apiKey.indexOf("ISI_")!==0){
  var app=initializeApp(firebaseConfig);db=getFirestore(app);auth=getAuth(app);
  onSnapshot(collection(db,"cars"),function(s){over={};s.forEach(function(d){var x=d.data();x.id=d.id;over[d.id]=x});build();if($("v-admin").hidden)route()},function(){});
- onSnapshot(doc(db,"settings","main"),function(d){var x=d.data();if(x&&x.wa)WA=x.wa},function(){});
+ onSnapshot(doc(db,"settings","main"),function(d){var x=d.data();if(x){if(x.wa)WA=x.wa;if(x.greet)GREET=x.greet;if(x.quick)QUICK=String(x.quick).split("\n").map(function(t){return t.trim()}).filter(Boolean)}},function(){});
  onAuthStateChanged(auth,async function(u){uid=u?u.uid:"";isAdmin=false;if(u){try{isAdmin=(await getDoc(doc(db,"admins",u.uid))).exists()}catch(e){}}
   $("admLink").hidden=!isAdmin;if(!$("v-admin").hidden)admin()})}
-/* ---- chat ---- */
-var sid;try{sid=localStorage.getItem("hita_sid")}catch(e){}
-if(!sid){sid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));try{localStorage.setItem("hita_sid",sid)}catch(e){}}
+/* ---- chat WhatsApp ---- */
+var GREET="Halo! Ada yang bisa kami bantu soal sewa mobil di Medan? Pilih topik atau tulis pesan, lalu lanjutkan ke WhatsApp.",QUICK=["Tanya harga sewa","Cek ketersediaan unit","Antar jemput bandara Kualanamu"];
 function bub(role,t){var d=document.createElement("div");d.className="bb "+role;d.textContent=t;$("cm").appendChild(d);$("cm").scrollTop=1e9;return d}
-$("cb").onclick=function(){var p=$("cp");p.hidden=!p.hidden;if(!p.hidden&&!$("cm").children.length)bub("bot","Halo! Ada yang bisa kami bantu soal sewa mobil di Medan?");if(!p.hidden)$("ci").focus()};
+function quick(){var q=$("cq");q.textContent="";QUICK.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="qk";b.textContent=t;b.onclick=function(){sendWa(t)};q.appendChild(b)})}
+function sendWa(t){bub("me",t);bub("bot","Membuka WhatsApp…");var u="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Hita Rent Car Medan, "+t);if(!window.open(u,"_blank","noopener"))location.href=u}
+$("cb").onclick=function(){var p=$("cp");p.hidden=!p.hidden;if(!p.hidden){if(!$("cm").children.length){bub("bot",GREET);quick()}$("ci").focus()}};
 $("cx").onclick=function(){$("cp").hidden=true};
-$("cf").onsubmit=function(e){e.preventDefault();var t=$("ci").value.trim();if(!t)return;$("ci").value="";bub("me",t);var w=bub("bot","…");
- fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId:sid,message:t,page:location.hash||"#"})})
- .then(function(r){return r.json()}).then(function(j){w.textContent=j.reply||j.error||"Maaf, terjadi kendala."}).catch(function(){w.textContent="Maaf, chat sedang bermasalah. Coba lewat WhatsApp."})};
+$("cf").onsubmit=function(e){e.preventDefault();var t=$("ci").value.trim();if(!t)return;$("ci").value="";sendWa(t)};
 var intro=$("intro");function endIntro(){if(intro.classList.contains("out"))return;intro.classList.add("out");document.body.classList.remove("lock");setTimeout(function(){intro.remove()},1000)}
 intro.onclick=endIntro;setTimeout(endIntro,3700);
 </script></body></html>
